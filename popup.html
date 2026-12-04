@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PDF Quick Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { width: 320px; margin: 0; padding: 14px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2937; }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    p.sub { font-size: 12px; color: #6b7280; margin: 0 0 14px; }
+    h2 { font-size: 13px; margin: 16px 0 6px; }
+    h2:first-of-type { margin-top: 0; }
+    .tool { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+    .tool p { font-size: 12px; color: #4b5563; margin: 0 0 8px; }
+    input[type="file"] { width: 100%; font-size: 12px; margin-bottom: 8px; }
+    button { width: 100%; padding: 8px; font-size: 13px; font-weight: 600; color: #fff; background: #b91c1c; border: none; border-radius: 6px; cursor: pointer; }
+    button:disabled { background: #d1d5db; cursor: default; }
+    .files { font-size: 11px; color: #6b7280; margin: 0 0 8px; word-break: break-all; }
+    #status { font-size: 12px; min-height: 16px; margin: 4px 0 10px; }
+    #status.error { color: #b91c1c; }
+    #status.ok { color: #15803d; }
+    footer { border-top: 1px solid #e5e7eb; padding-top: 10px; font-size: 12px; text-align: center; }
+    footer a { color: #b91c1c; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>PDF Quick Tools</h1>
+  <p class="sub">Everything runs in your browser. No uploads, no accounts.</p>
+
+  <div class="tool">
+    <h2>Merge PDFs</h2>
+    <p>Pick two or more PDF files. They are merged in the order shown.</p>
+    <input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple>
+    <p class="files" id="pdfList"></p>
+    <button id="mergeBtn" disabled>Merge and download</button>
+  </div>
+
+  <div class="tool">
+    <h2>Images to PDF</h2>
+    <p>Pick PNG or JPEG images. Each image becomes one page in a single PDF.</p>
+    <input type="file" id="imgFiles" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple>
+    <p class="files" id="imgList"></p>
+    <button id="imgBtn" disabled>Convert and download</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <footer>
+    Need more tools? Visit
+    <a href="https://pdfwandler.de" target="_blank" rel="noopener">pdfwandler.de</a>
+  </footer>
+
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
